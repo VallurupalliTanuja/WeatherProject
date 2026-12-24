@@ -1,0 +1,57 @@
+@if (weather.isLoading()) {
+  <p class="loading" role="status">Loading weather data…</p>
+} @else if (weather.error()) {
+  <div class="error" role="alert">
+    <p>Could not load the weather data. Check that the API is running, then try again.</p>
+    <button type="button" (click)="retry()">Try again</button>
+  </div>
+} @else if (weather.hasValue()) {
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns; track column.key) {
+          <th scope="col" [attr.aria-sort]="ariaSort(column.key)">
+            <button type="button" (click)="sortBy(column.key)">
+              {{ column.label }}
+              <span class="arrow" aria-hidden="true">
+                @switch (ariaSort(column.key)) {
+                  @case ('ascending') {
+                    ▲
+                  }
+                  @case ('descending') {
+                    ▼
+                  }
+                  @default {
+                    ↕
+                  }
+                }
+              </span>
+            </button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.date) {
+        <tr>
+          <td>{{ row.date | date: 'mediumDate' }}</td>
+          @if (row.status === successStatus) {
+            <td class="min">{{ row.minTemperature | number: '1.1-1' }}</td>
+            <td class="max">{{ row.maxTemperature | number: '1.1-1' }}</td>
+            <td>{{ row.precipitation | number: '1.1-1' }}</td>
+          } @else {
+            <td class="failed" colspan="3">{{ statusLabels[row.status] }}</td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns.length">No valid dates to show.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (weather.value().invalidDates.length > 0) {
+    <p class="invalid">Skipped invalid dates: {{ weather.value().invalidDates.join('; ') }}</p>
+  }
+}

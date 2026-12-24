@@ -1,0 +1,199 @@
+:host {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(22 58 95 / 14%);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: right;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  padding: 0;
+  border-bottom: 2px solid var(--line);
+}
+
+td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: var(--hover);
+}
+
+th button {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+th button:hover,
+th[aria-sort] button {
+  color: var(--ink);
+}
+
+th button:hover {
+  background: var(--hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cool);
+  outline-offset: -2px;
+}
+
+.arrow {
+  font-size: 0.75em;
+}
+
+.min,
+.max {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.min {
+  color: var(--cool);
+}
+
+.max {
+  color: var(--warm);
+}
+
+.failed {
+  color: var(--danger);
+  text-align: left;
+}
+
+.invalid {
+  margin: 0;
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--line);
+  background: var(--hover);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 2rem 1.25rem;
+  color: var(--muted);
+}
+
+.loading::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  box-sizing: border-box;
+  border: 3px solid var(--line);
+  border-top-color: var(--cool);
+  border-radius: 50%;
+  content: '';
+  animation: spin 0.8s linear infinite;
+}
+
+.error {
+  padding: 1.5rem 1.25rem;
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.error p {
+  margin: 0 0 1rem;
+}
+
+.error button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--danger);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error button:hover {
+  background: #861818;
+}
+
+.error button:focus-visible {
+  outline-color: var(--danger);
+  outline-offset: 2px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (max-width: 36rem) {
+  td,
+  th button {
+    padding: 0.75rem 0.5rem;
+  }
+
+  td:first-child,
+  th:first-child button {
+    padding-left: 1rem;
+  }
+
+  td:last-child,
+  th:last-child button {
+    padding-right: 1rem;
+  }
+
+  .invalid,
+  .loading,
+  .error {
+    padding-inline: 1rem;
+  }
+
+  th button {
+    font-size: 0.8125rem;
+  }
+
+  .min,
+  .max {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading::before {
+    animation-duration: 3s;
+  }
+}

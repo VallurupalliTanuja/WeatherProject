@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { WeatherTable } from './weather/weather-table';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [WeatherTable],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('weather-ui');
+  protected readonly title = signal('Dallas Weather');
 }

@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --ink: #17263a;
+  --muted: #566579;
+  --page: #e9eff5;
+  --surface: #ffffff;
+  --line: #dbe3ec;
+  --header: #163a5f;
+  --hover: #f3f7fb;
+  --cool: #1b5e9b;
+  --warm: #b1420f;
+  --danger: #a32020;
+  --danger-surface: #fdf1f0;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+}
