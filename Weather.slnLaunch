@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "UI",
+    "Projects": [
+      {
+        "Path": "Weather.UI\\Weather.UI.esproj",
+        "Action": "Start",
+        "DebugTarget": "localhost (Edge)"
+      }
+    ]
+  },
+  {
+    "Name": "API + UI",
+    "Projects": [
+      {
+        "Path": "Weather.Api\\Weather.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Weather.UI\\Weather.UI.esproj",
+        "Action": "Start",
+        "DebugTarget": "localhost (Edge)"
+      }
+    ]
+  }
+]

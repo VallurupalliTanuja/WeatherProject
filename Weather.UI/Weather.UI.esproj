@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7845509">
+
+  <PropertyGroup>
+    <StartupCommand>npm start</StartupCommand>
+    <!-- Production bundling is done with "npm run build", not as part of the solution build -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist\weather-ui\browser</BuildOutputFolder>
+  </PropertyGroup>
+
+</Project>
