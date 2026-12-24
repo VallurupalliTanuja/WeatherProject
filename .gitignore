@@ -1,0 +1,8 @@
+.vs/
+bin/
+obj/
+*.user
+TestResults/
+
+# Fetched at runtime
+Weather.Api/weather-data/
